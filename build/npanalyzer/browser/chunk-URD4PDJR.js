@@ -1,0 +1,1 @@
+import{da as r,g as e}from"./chunk-6ANSNDQU.js";var c=class t{dataSubject=new e(null);data$=this.dataSubject.asObservable();setData(a){this.dataSubject.next(a)}clearData(){this.dataSubject.next(null)}static \u0275fac=function(n){return new(n||t)};static \u0275prov=r({token:t,factory:t.\u0275fac,providedIn:"root"})};export{c as a};

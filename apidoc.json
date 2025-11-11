@@ -1,0 +1,10 @@
+{
+    "name": "Cloud ERD",
+    "version": "0.1.0",
+    "description": "Documentation for the WEB API access provided at Cloud EDR.",
+    "title": "Cloud EDR API Documentation",
+    "url": "https://apcbd.mallab.net/",
+    "template": {
+        "showRequiredLabels": true
+    }
+}

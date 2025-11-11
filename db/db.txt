@@ -1,0 +1,92 @@
+Create Statement for white_list_domain
+
+CREATE TABLE `white_list_domain` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `doamin` varchar(255) NOT NULL,
+  `created_At` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `doamin_UNIQUE` (`doamin`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8;
+
+
+CREATE TABLE `dept_group_name` (
+  `dept_id` int NOT NULL AUTO_INCREMENT,
+  `dpt_name` varchar(100) NOT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `created_by` varchar(100) DEFAULT NULL,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updated_by` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`dept_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+
+
+CREATE TABLE `webcategory_entries` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `web_filter_mst_id` int DEFAULT NULL,
+  `action` varchar(45) DEFAULT NULL,
+  `cat_id` int DEFAULT NULL,
+  `fw_id` int DEFAULT NULL,
+  `fw_log` varchar(45) DEFAULT NULL,
+  `q_origin_key` int DEFAULT NULL,
+  `warn-duration` varchar(45) DEFAULT NULL,
+  `warning-duration-type` varchar(45) DEFAULT NULL,
+  `warning-prompt` varchar(45) DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `id_UNIQUE` (`id`),
+  KEY `fk_web_filter_mst_id` (`web_filter_mst_id`),
+  CONSTRAINT `fk_web_filter_mst_id` FOREIGN KEY (`web_filter_mst_id`) REFERENCES `web_filter_master` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb3;
+
+
+ALTER TABLE `syslogfortigate`.`web_filter_master` 
+CHANGE COLUMN `web_cat_status` `web_cat_status` TINYINT NULL DEFAULT NULL ;
+
+
+
+
+CREATE TABLE `syslogfortigate`.`auditlogbook` (
+  `id` INT NOT NULL,
+  `user` VARCHAR(45) NULL,
+  `section` VARCHAR(45) NULL,
+  `pol_name` VARCHAR(45) NULL,
+  `pol_id` VARCHAR(45) NULL,
+  `action` VARCHAR(255) NULL,
+  `type` VARCHAR(45) NULL,
+  `clinet` VARCHAR(45) NULL,
+  `created_at` DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+  `update_at` DATETIME NULL,
+  `updated_by` VARCHAR(45) NULL,
+  PRIMARY KEY (`id`));
+
+
+
+
+
+clickhouse
+
+==========
+
+
+CREATE TABLE syslogfortigate.Dns_white_list_domain (
+    `domain` String,
+    `created_At` DateTime DEFAULT now(),
+    `created_by` String,
+    `updated_by` String,
+    `updated_at` DateTime DEFAULT now(),
+    `count` UInt32,
+    `ignore_client` String,
+    `corp_id` String,
+    `action` String,
+    INDEX idx_domain domain TYPE set(1000) GRANULARITY 1,
+    INDEX idx_corp_id corp_id TYPE set(1000) GRANULARITY 1,
+    INDEX idx_action action TYPE set(1000) GRANULARITY 1
+) ENGINE = MergeTree
+PARTITION BY
+    toYYYYMM (created_At)
+ORDER BY (
+        created_At,  created_by, updated_at
+    ) SETTINGS index_granularity = 8192
+
+=====

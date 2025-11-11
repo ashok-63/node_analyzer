@@ -1,0 +1,317 @@
+{
+	"info": {
+		"_postman_id": "aa1e5f4a-76d0-4f21-a116-a3683a7c5d79",
+		"name": "syslog Fortigate",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "48173240",
+		"_collection_link": "https://postman-abhisheks-4384974.postman.co/workspace/AbhishekS's-Workspace~a25f3865-4d63-4795-84da-70c96e768310/collection/48173240-aa1e5f4a-76d0-4f21-a116-a3683a7c5d79?action=share&source=collection_link&creator=48173240"
+	},
+	"item": [
+		{
+			"name": "login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Parse response\r",
+							"let response = pm.response.json();\r",
+							"\r",
+							"// Store token (replace 'token' with the actual field name if different)\r",
+							"pm.environment.set(\"authToken\", response.token);\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"abhishekS\",\r\n    \"password\": \"npav\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "{{base_url}}/user/login"
+			},
+			"response": []
+		},
+		{
+			"name": "webv2",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"offset\": 0,\r\n    \"limit\": 50,\r\n    \"sortby\": \"datetime\",\r\n    \"order\": \"desc\",\r\n    \"startDate\": \"2025-09-04\",\r\n    \"endDate\": \"2025-09-05\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "{{base_url}}/npstats/web/webv2"
+			},
+			"response": []
+		},
+		{
+			"name": "domaincountWebV2",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"domain\": \"www.google.com\" // hit counts of domains \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "{{base_url}}/npstats/web/v2/domains/domaincount"
+			},
+			"response": []
+		},
+		{
+			"name": "getapprovedoamins",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"days\": null,\r\n    \"offset\": 0,\r\n    \"limit\": 15,\r\n    \"sortby\": \"created_At\",\r\n    \"order\": \"desc\",\r\n    \"action\": \"A\" //action cab be A/B\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "{{base_url}}/npstats/web/v2/domains/getapprovedoamins"
+			},
+			"response": []
+		},
+		{
+			"name": "ignoredomians",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"days\": \"30\",\r\n    \"offset\": 0,\r\n    \"limit\": 50,\r\n    \"sortby\": \"count\",\r\n    \"order\": \"desc\",\r\n    \"action\": \"B\" //action can be A/B\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "{{base_url}}/npstats/web/v2/domains/ignoredomians"
+			},
+			"response": []
+		},
+		{
+			"name": "webPolicy",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"profile\": \"Cloudscan_for_Mandaj\" //enter Policy Name\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "{{base_url}}/fotiuser/webPolicy"
+			},
+			"response": []
+		},
+		{
+			"name": "webcategory",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"web_filter_mst_id\": 9 //ID can be chnaged\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "{{base_url}}/fotiuser/webcategory"
+			},
+			"response": []
+		},
+		{
+			"name": "addWhiteListDomain",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"addWhiteListData\": [\r\n        {\r\n            \"domain\": \"ssdtracker.npav.net\",\r\n            \"category_name\": \"custom1\",\r\n            \"cat_id\": \"140\",\r\n            \"count\": \"4621\",\r\n            \"action\": \"A\",\r\n            \"corp_id\": \"PUN-N5281\",\r\n            \"actionTaken\": true,\r\n            \"ignore_client\": true\r\n        },\r\n        {\r\n            \"domain\": \"encrypted-tbn0.gstatic.com\",\r\n            \"category_name\": \"Search Engines and Portals\",\r\n            \"cat_id\": \"41\",\r\n            \"count\": \"1233\",\r\n            \"action\": \"A\",\r\n            \"corp_id\": \"PUN-N5281\",\r\n            \"actionTaken\": true,\r\n            \"ignore_client\": true\r\n        }\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "{{base_url}}/npstats/web/v2/addWhiteListDomain"
+			},
+			"response": []
+		},
+		{
+			"name": "PloicySettings",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"type\": \"Wildcard\",\r\n    \"action\": \"allow\",\r\n    \"status\": \"Enable\",\r\n    \"reason\": \"test\",\r\n    \"domain\": \"cdn.jsdelivr.net\",\r\n    \"userDomain\": \"cdn.jsdelivr.net\",\r\n    \"policy\": \"All TSE Only Safe Sites Whatsapp\",\r\n    \"npaction\": \"add\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "{{base_url}}/npstats/web/v2/policysettings/policy"
+			},
+			"response": []
+		},
+		{
+			"name": "All Policy",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"offset\": 0,\r\n    \"limit\": 100,\r\n    \"sortby\": \"id\",\r\n    \"order\": \"desc\"\r\n}"
+				},
+				"url": "{{base_url}}/fotiuser/pol"
+			},
+			"response": []
+		},
+		{
+			"name": "/webfilter/profilename",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"CorpID\": \"PUN-N8052\",\r\n  \"WebFilterName\": \"g-default\",\r\n  \"exempt-quota\": \"g21\",\r\n  \"filters\": [\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 0,\r\n      \"id\": 1,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 1,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 2,\r\n      \"id\": 2,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 2,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 7,\r\n      \"id\": 3,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 3,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 8,\r\n      \"id\": 4,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 4,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 9,\r\n      \"id\": 5,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 5,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 11,\r\n      \"id\": 6,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 6,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 13,\r\n      \"id\": 7,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 7,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 14,\r\n      \"id\": 8,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 8,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 15,\r\n      \"id\": 9,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 9,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 16,\r\n      \"id\": 10,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 10,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 26,\r\n      \"id\": 11,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 11,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 57,\r\n      \"id\": 12,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 12,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 61,\r\n      \"id\": 13,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 13,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 63,\r\n      \"id\": 14,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 14,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 64,\r\n      \"id\": 15,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 15,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 65,\r\n      \"id\": 16,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 16,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 66,\r\n      \"id\": 17,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 17,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 67,\r\n      \"id\": 18,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 18,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 83,\r\n      \"id\": 19,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 19,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 86,\r\n      \"id\": 20,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 20,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 88,\r\n      \"id\": 21,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 21,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 90,\r\n      \"id\": 22,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 22,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 91,\r\n      \"id\": 23,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 23,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 96,\r\n      \"id\": 24,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 24,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 98,\r\n      \"id\": 25,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 25,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"block\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 99,\r\n      \"id\": 26,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 26,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"monitor\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 1,\r\n      \"id\": 27,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 27,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"monitor\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 3,\r\n      \"id\": 28,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 28,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"monitor\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 4,\r\n      \"id\": 29,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 29,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"monitor\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 5,\r\n      \"id\": 30,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 30,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"monitor\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 6,\r\n      \"id\": 31,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 31,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"monitor\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 12,\r\n      \"id\": 32,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 32,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"monitor\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 59,\r\n      \"id\": 33,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 33,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    },\r\n    {\r\n      \"action\": \"monitor\",\r\n      \"auth-usr-grp\": [],\r\n      \"category\": 62,\r\n      \"id\": 34,\r\n      \"log\": \"enable\",\r\n      \"override-replacemsg\": \"\",\r\n      \"q_origin_key\": 34,\r\n      \"warn-duration\": \"5m\",\r\n      \"warning-duration-type\": \"timeout\",\r\n      \"warning-prompt\": \"per-category\"\r\n    }\r\n  ],\r\n  \"max-quota-timeout\": 300,\r\n  \"options\": \"\",\r\n  \"ovrd\": \"\",\r\n  \"quota\": [],\r\n  \"rate-crl-urls\": \"enable\",\r\n  \"rate-css-urls\": \"enable\",\r\n  \"rate-javascript-urls\": \"enable\"\r\n}\r\n"
+				},
+				"url": "{{base_url}}/npstats/web/v2/webfilter/profilename"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": ""
+		},
+		{
+			"key": "authToken",
+			"value": ""
+		}
+	]
+}

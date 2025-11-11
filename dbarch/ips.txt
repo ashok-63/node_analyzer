@@ -1,0 +1,47 @@
+CREATE TABLE npav_browsing.ips (
+    `datetime` DateTime COMMENT 'concat Date and time',
+    `devname` String,
+    `devid` String,
+    `eventtime` UInt64,
+    `tz` String,
+    `logid` UInt32,
+    `type` String,
+    `subtype` String,
+    `eventtype` String,
+    `level` String,
+    `vd` String,
+    `severity` String,
+    `srcip` IPv4,
+    `srccountry` String,
+    `dstip` IPv4,
+    `dstcountry` String,
+    `srcintf` String,
+    `srcintfrole` String,
+    `dstintf` String,
+    `dstintfrole` String,
+    `sessionid` String,
+    `action` String,
+    `proto` String,
+    `service` String,
+    `policyid` String,
+    `poluuid` String,
+    `policytype` String,
+    `attack` String,
+    `srcport` String,
+    `dstport` String,
+    `direction` String,
+    `attackid` String,
+    `profile` String,
+    `ref` String,
+    `incidentserialno` String,
+    `msg` String,
+    `crscore` String,
+    `craction` String,
+    `crlevel` String,
+    `created_at` DateTime DEFAULT now() COMMENT 'Time when Record created in database table.'
+) ENGINE = MergeTree
+PARTITION BY
+    toYYYYMM (datetime)
+ORDER BY (
+        datetime, devid, srcip, dstip, dstport, type, subtype, level, created_at
+    ) SETTINGS index_granularity = 8192
